@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2F80ED, #56CCF2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 800px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Title */
+.game-title {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.score {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 20px;
+    width: 45%;
+    transition: transform 0.3s ease;
+}
+
+.score h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.score p {
+    font-size: 36px;
+    color: #000;
+}
+
+#player-score.animate-score,
+#computer-score.animate-score {
+    animation: scoreIncrease 0.5s ease;
+}
+
+/* Choices */
+.choices {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.choice {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.choice img {
+    width: 80px;
+    height: 80px;
+    rotate: 180 deg;
+    border-radius: 50%;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.choice:hover img {
+    transform: scale(1.1);
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.choice p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Result */
+.result {
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #333;
+    animation: bounceIn 1.5s ease-in-out;
+}
+
+#result-text.win {
+    color: #27ae60;
+    animation: glowWin 1s ease-in-out;
+}
+
+#result-text.lose {
+    color: #e74c3c;
+    animation: glowLose 1s ease-in-out;
+}
+
+#result-text.draw {
+    color: #f39c12;
+    animation: glowDraw 1s ease-in-out;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+#restart-btn,
+#reset-game-btn {
+    background-color: #F2994A;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#restart-btn:hover,
+#reset-game-btn:hover {
+    background-color: #EB5757;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes glowWin {
+    0% {
+        text-shadow: 0px 0px 5px #27ae60;
+    }
+    50% {
+        text-shadow: 0px 0px 15px #27ae60;
+    }
+    100% {
+        text-shadow: 0px 0px 5px #27ae60;
+    }
+}
+
+@keyframes glowLose {
+    0% {
+        text-shadow: 0px 0px 5px #e74c3c;
+    }
+    50% {
+        text-shadow: 0px 0px 15px #e74c3c;
+    }
+    100% {
+        text-shadow: 0px 0px 5px #e74c3c;
+    }
+}
+
+@keyframes glowDraw {
+    0% {
+        text-shadow: 0px 0px 5px #f39c12;
+    }
+    50% {
+        text-shadow: 0px 0px 15px #f39c12;
+    }
+    100% {
+        text-shadow: 0px 0px 5px #f39c12;
+    }
+}
+
+@keyframes scoreIncrease {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/* Hands Section */
+.hands {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.hand {
+    width: 150px;
+    height: 150px;
+    position: relative;
+}
+
+.hand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    transform:rotateX('45%');
+}
+
+/* Shaking Animation */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(15deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.shake {
+    animation: shake 0.8s ease;
+}
